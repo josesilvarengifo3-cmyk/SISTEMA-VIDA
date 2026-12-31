@@ -23,3 +23,7 @@ Los registros se guardan en `localStorage` del navegador del dispositivo. No se 
 
 ## Nota
 VIDA 4.0 es un organizador de hábitos y registros, no una herramienta médica ni un plan nutricional personalizado.
+
+
+## Plan diario automático
+La aplicación muestra un menú económico de desayuno, almuerzo y cena, además de una programación semanal de movimiento moderado. Puedes marcar cada parte como completada; las marcas se guardan localmente por día. El menú es orientativo y flexible, no una dieta médica ni restrictiva.

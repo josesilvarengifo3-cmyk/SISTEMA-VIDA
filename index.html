@@ -26,6 +26,11 @@
         <div><span class="hero-kicker">TU RESUMEN DE HOY</span><h2 id="dailyHeadline">Un día para avanzar</h2><p id="dailySummary">Registra tus actividades para ver tu progreso.</p></div>
         <div class="hero-icon">✦</div>
       </div>
+      <div class="panel daily-plan-panel">
+        <div class="section-heading"><h2>Tu plan de hoy</h2><span class="badge-soft" id="planDayLabel">Plan diario</span></div>
+        <p class="muted small">Sigue esta guía y marca cada parte al completarla. Puedes adaptar las comidas a lo que haya en casa.</p>
+        <div id="todayPlan" class="today-plan"></div>
+      </div>
       <div class="section-heading"><h2>Tu día</h2><span class="muted small" id="dateShort"></span></div>
       <div class="stats-grid">
         <article class="stat-card"><span class="stat-icon">🏃</span><strong id="workoutCount">0</strong><span>sesiones registradas</span></article>
@@ -48,6 +53,11 @@
 
     <section class="view" id="view-entrenamiento">
       <div class="page-heading"><p class="eyebrow">MOVIMIENTO Y DEPORTE</p><h1>Entrenamiento</h1><p class="muted">Registra tus sesiones en casa y tus actividades de fútbol.</p></div>
+      <div class="panel">
+        <div class="section-heading"><h2>Entrenamiento que toca hoy</h2><span class="badge-soft" id="workoutDayLabel">Hoy</span></div>
+        <div id="todayWorkout" class="today-workout"></div>
+        <p class="note">No necesitas usar la barra con discos para seguir este plan. Si juegas fútbol, cuenta como actividad del día y no hace falta añadir otra sesión intensa. Detente si aparece dolor, mareo o malestar.</p>
+      </div>
       <div class="panel">
         <h2>Nueva sesión</h2>
         <form id="workoutForm" class="form-grid">
@@ -103,7 +113,12 @@
     </section>
 
     <section class="view" id="view-alimentacion">
-      <div class="page-heading"><p class="eyebrow">NUTRICIÓN COTIDIANA</p><h1>Alimentación</h1><p class="muted">Observa tus comidas, horarios y hábitos de hidratación sin juicios.</p></div>
+      <div class="page-heading"><p class="eyebrow">NUTRICIÓN COTIDIANA</p><h1>Alimentación</h1><p class="muted">Sigue las ideas del menú diario y registra lo que realmente comiste.</p></div>
+      <div class="panel">
+        <div class="section-heading"><h2>Menú de hoy</h2><span class="badge-soft" id="mealDayLabel">Desayuno · Almuerzo · Cena</span></div>
+        <p class="muted small">Propuesta sencilla y económica. Ajusta la cantidad a tu hambre y actividad; puedes cambiar ingredientes por opciones parecidas.</p>
+        <div id="todayMeals" class="today-meals"></div>
+      </div>
       <div class="panel water-panel">
         <div><span class="eyebrow">HIDRATACIÓN DE HOY</span><h2><span id="waterBig">0</span> vasos</h2><p class="muted small">Registra cada vaso de agua que tomes.</p></div>
         <div class="water-actions"><button class="round-btn" id="addWater">＋</button><button class="round-btn pale" id="removeWater">−</button></div>

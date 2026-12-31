@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const today=()=>new Date().toLocaleDateString('en-CA');
 const dateText=d=>new Date(d+'T12:00:00').toLocaleDateString('es-PE',{day:'2-digit',month:'short',year:'numeric'});
-const defaultState=()=>({workouts:[],meals:[],water:{},focus:[],habits:[{id:'h1',name:'Leer o estudiar',done:[]},{id:'h2',name:'Mover el cuerpo',done:[]},{id:'h3',name:'Tomar pausas y descansar',done:[]}],profile:{name:'',notes:''}});
+const defaultState=()=>({workouts:[],meals:[],water:{},dailyChecks:{},focus:[],habits:[{id:'h1',name:'Leer o estudiar',done:[]},{id:'h2',name:'Mover el cuerpo',done:[]},{id:'h3',name:'Tomar pausas y descansar',done:[]}],profile:{name:'',notes:''}});
 let state=loadState();
 function loadState(){try{return {...defaultState(),...JSON.parse(localStorage.getItem('vida40')||'{}')}}catch{return defaultState()}}
 function save(){localStorage.setItem('vida40',JSON.stringify(state));renderAll()}
@@ -29,6 +29,48 @@ const homeExercises=[
  {name:'Elevación de talones',dose:'10–12 repeticiones',detail:'Sujétate de una pared o silla estable si necesitas equilibrio.'},
  {name:'Vuelta a la calma',dose:'2–3 minutos',detail:'Camina despacio y respira con calma.'}
 ];
+
+// Plan semanal predeterminado: comidas accesibles y movimiento moderado.
+const weeklyMeals = {
+  0: {day:'Domingo', breakfast:'Avena preparada con leche o agua + plátano + huevo', lunch:'Arroz + frejoles o lentejas + ensalada de verduras', dinner:'Sopa de verduras con papa + huevo o menestras'},
+  1: {day:'Lunes', breakfast:'Pan + huevo revuelto + fruta de temporada', lunch:'Arroz + lentejas + ensalada de tomate o pepino', dinner:'Papa sancochada + tortilla de verduras'},
+  2: {day:'Martes', breakfast:'Avena + plátano o papaya + huevo', lunch:'Arroz + pollo (si hay) o frejoles + verduras', dinner:'Tortilla de huevo con verduras + camote o papa'},
+  3: {day:'Miércoles', breakfast:'Pan + huevo + fruta de temporada', lunch:'Arroz + pallares o frejoles + ensalada', dinner:'Sopa casera de verduras + huevo + pan o papa'},
+  4: {day:'Jueves', breakfast:'Avena + fruta + huevo sancochado', lunch:'Arroz + lentejas + verduras salteadas', dinner:'Camote o papa + tortilla de verduras'},
+  5: {day:'Viernes', breakfast:'Pan + huevo + plátano', lunch:'Arroz + pescado, pollo o menestras + ensalada', dinner:'Sopa de verduras con papa + huevo'},
+  6: {day:'Sábado', breakfast:'Avena o pan + huevo + fruta', lunch:'Arroz + frejoles + verduras', dinner:'Tortilla de verduras + papa o camote'}
+};
+const weeklyMovement = {
+  0: {day:'Domingo',kind:'Recuperación',title:'Descanso',duration:'A tu ritmo',detail:'Día de descanso. Si te provoca, haz una caminata tranquila o movilidad suave; no es obligatorio.',items:['Descansa y duerme lo suficiente','Paseo suave opcional']},
+  1: {day:'Lunes',kind:'Casa',title:'Rutina básica en casa',duration:'15–20 min',detail:'Empieza con una ronda. Haz los movimientos despacio y descansa cuando lo necesites.',items:['Marcha en el sitio · 1–2 min','Sentarse y levantarse de una silla · 8–10 repeticiones','Flexiones contra la pared · 6–10 repeticiones','Puente de glúteos · 8–12 repeticiones','Bird-dog · 5 por lado','Elevación de talones · 10 repeticiones','Caminar suave para terminar · 2–3 min']},
+  2: {day:'Martes',kind:'Fútbol / caminata',title:'Actividad recreativa',duration:'20–30 min suaves',detail:'Si tienes fútbol, juega a tu ritmo y cuenta esa actividad. Si no, puedes caminar cómodamente.',items:['Fútbol recreativo o caminata cómoda','Agua y pausa si hace calor o te sientes cansado']},
+  3: {day:'Miércoles',kind:'Movilidad',title:'Movilidad y recuperación',duration:'10–15 min',detail:'Movimientos cómodos, sin rebotes ni forzar articulaciones.',items:['Caminar suave · 2 min','Movilidad de hombros · 8 repeticiones','Movilidad de tobillos · 8 por lado','Gato-vaca suave · 6 repeticiones','Respiración tranquila · 1–2 min']},
+  4: {day:'Jueves',kind:'Casa',title:'Rutina básica en casa',duration:'15–20 min',detail:'Repite la rutina solo si te sientes recuperado. Empieza con una ronda y prioriza el control.',items:['Marcha en el sitio · 1–2 min','Sentarse y levantarse de una silla · 8–10 repeticiones','Flexiones contra la pared · 6–10 repeticiones','Puente de glúteos · 8–12 repeticiones','Bird-dog · 5 por lado','Elevación de talones · 10 repeticiones','Caminar suave para terminar · 2–3 min']},
+  5: {day:'Viernes',kind:'Fútbol / caminata',title:'Actividad recreativa',duration:'20–30 min suaves',detail:'Fútbol recreativo si corresponde; si ya tuviste un partido exigente, prioriza la recuperación.',items:['Fútbol a tu ritmo o caminata cómoda','Estiramientos suaves solo si se sienten cómodos']},
+  6: {day:'Sábado',kind:'Recuperación activa',title:'Paseo y movilidad suave',duration:'15–20 min opcionales',detail:'Actividad ligera para moverte sin exigirte. También puedes descansar.',items:['Paseo tranquilo · 10–15 min','Movilidad suave · 5 min','Descanso si estás cansado']}
+};
+function dayIndex(){return new Date().getDay()}
+function dayChecks(){if(!state.dailyChecks)state.dailyChecks={};if(!state.dailyChecks[today()])state.dailyChecks[today()]={};return state.dailyChecks[today()]}
+function setPlanCheck(key,checked){dayChecks()[key]=checked;save()}
+function renderDailyPlan(){
+ const idx=dayIndex(),meals=weeklyMeals[idx],move=weeklyMovement[idx],checks=dayChecks();
+ $('#planDayLabel').textContent=meals.day;
+ const tasks=[
+  {key:'breakfast',icon:'🍳',label:'Desayuno',text:meals.breakfast},
+  {key:'lunch',icon:'🍚',label:'Almuerzo',text:meals.lunch},
+  {key:'dinner',icon:'🥘',label:'Cena',text:meals.dinner},
+  {key:'movement',icon:'🚶',label:'Movimiento',text:move.title+' · '+move.duration}
+ ];
+ $('#todayPlan').innerHTML=tasks.map(t=>`<label class="plan-check ${checks[t.key]?'done':''}"><input type="checkbox" data-plan-check="${t.key}" ${checks[t.key]?'checked':''}><span class="plan-icon">${t.icon}</span><span class="plan-copy"><b>${t.label}</b><small>${esc(t.text)}</small></span></label>`).join('');
+ $$('#todayPlan [data-plan-check]').forEach(el=>el.addEventListener('change',()=>setPlanCheck(el.dataset.planCheck,el.checked)));
+ $('#workoutDayLabel').textContent=move.day+' · '+move.kind;
+ $('#todayWorkout').innerHTML=`<div class="workout-intro"><b>${esc(move.title)}</b><span>${esc(move.duration)}</span><p>${esc(move.detail)}</p></div><ul class="workout-steps">${move.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ $('#mealDayLabel').textContent=meals.day;
+ const mealCards=[['breakfast','🍳','Desayuno',meals.breakfast],['lunch','🍚','Almuerzo',meals.lunch],['dinner','🥘','Cena',meals.dinner]];
+ $('#todayMeals').innerHTML=mealCards.map(([key,icon,label,food])=>`<article class="meal-plan-card"><span>${icon}</span><div><b>${label}</b><p>${esc(food)}</p></div><label class="meal-done"><input type="checkbox" data-plan-check="${key}" ${checks[key]?'checked':''}><small>Hecho</small></label></article>`).join('');
+ $$('#todayMeals [data-plan-check]').forEach(el=>el.addEventListener('change',()=>setPlanCheck(el.dataset.planCheck,el.checked)));
+}
+
 function renderExercisePlan(){
  $('#exercisePlan').innerHTML=homeExercises.map((x,i)=>`<div class="exercise-item"><span class="exercise-number">${i+1}</span><div><b>${esc(x.name)} · ${esc(x.dose)}</b><small>${esc(x.detail)}</small></div></div>`).join('');
 }
@@ -96,7 +138,7 @@ function renderProgress(){
  $('#typeSummary').innerHTML=Object.keys(types).length?Object.entries(types).map(([k,v])=>`<div class="summary-line"><span>${esc(k)}</span><b>${v}</b></div>`).join(''):'<p class="empty-state">Aquí aparecerá el resumen cuando registres sesiones.</p>';
 }
 $('#profileForm').addEventListener('submit',e=>{e.preventDefault();state.profile={name:$('#profileName').value.trim(),notes:$('#profileNotes').value.trim()};save();toast('Perfil guardado')});
-function renderAll(){renderHome();renderExercisePlan();renderWorkouts();renderMeals();renderHabits();renderFocus();renderProgress();$('#profileName').value=state.profile.name||'';$('#profileNotes').value=state.profile.notes||''}
+function renderAll(){renderHome();renderDailyPlan();renderExercisePlan();renderWorkouts();renderMeals();renderHabits();renderFocus();renderProgress();$('#profileName').value=state.profile.name||'';$('#profileNotes').value=state.profile.notes||''}
 $('#backupBtn').onclick=()=>{const choice=confirm('Aceptar: exportar copia de seguridad. Cancelar: importar una copia existente.');if(choice){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vida-4-0-respaldo-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);toast('Copia preparada')}else $('#importFile').click()};
 $('#importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.workouts)||!Array.isArray(data.meals))throw Error();state={...defaultState(),...data};save();toast('Copia importada correctamente')}catch{toast('Archivo de respaldo no válido')}e.target.value=''};
 $('#todayLabel').textContent=new Date().toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();$('#dateShort').textContent=new Date().toLocaleDateString('es-PE',{day:'numeric',month:'long'});
