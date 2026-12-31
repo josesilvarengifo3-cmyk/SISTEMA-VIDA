@@ -49,3 +49,89 @@
 .meal-plan-card p{font-size:11px;line-height:1.45;color:var(--muted);margin:4px 0 0}
 .meal-done{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--green);font-weight:700}
 .meal-done small{font-size:10px}
+
+
+/* VIDA 4.0 — interfaz original de fantasía tecnológica */
+:root{
+ --green:#70aaff;--green-dark:#4c7fe0;--green-light:#172744;
+ --ink:#edf3ff;--muted:#a1b1cc;--line:rgba(145,177,235,.19);
+ --bg:#070b17;--white:#10182b;--shadow:0 14px 42px rgba(0,0,0,.28);
+}
+html{background:var(--bg)}
+body{
+ background:
+  radial-gradient(ellipse at 12% 5%,rgba(38,92,190,.23),transparent 34rem),
+  radial-gradient(ellipse at 92% 28%,rgba(112,55,190,.17),transparent 30rem),
+  linear-gradient(160deg,#070b17 0%,#0b1224 48%,#080d1b 100%);
+ color:var(--ink);min-height:100vh
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.23;
+ background-image:radial-gradient(circle at 18% 22%,#a9caff 0 1px,transparent 1.6px),radial-gradient(circle at 72% 68%,#9e8bff 0 1px,transparent 1.6px);
+ background-size:83px 91px,117px 131px
+}
+.topbar{background:rgba(9,15,30,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{color:#f1f5ff}.brand b{color:#8db8ff}
+.brand-mark{background:linear-gradient(145deg,#70aaff,#7656d9);box-shadow:0 0 22px #477de766;border-radius:12px}
+.icon-btn{background:#172744;color:#a9c9ff}
+.welcome h1,.page-heading h1{color:#f2f6ff}
+.eyebrow{color:#8db8ff}
+.muted{color:var(--muted)}
+.hero-card{
+ position:relative;overflow:hidden;
+ background:linear-gradient(120deg,rgba(26,64,125,.96),rgba(54,40,113,.96));
+ border:1px solid rgba(146,181,255,.32);
+ box-shadow:0 16px 42px rgba(28,62,139,.24),inset 0 1px rgba(255,255,255,.12)
+}
+.hero-card:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #b4ceff44;border-radius:50%;right:-58px;top:-78px;box-shadow:0 0 0 18px #a6c3ff0a,0 0 0 38px #a6c3ff08}
+.hero-kicker{color:#c8dcff}.hero-icon{color:#d8e5ff;text-shadow:0 0 24px #8bb6ff}
+.panel,.stat-card,.quick-card,.record,.exercise-item,.meal-plan-card,.plan-check,.habit-row,.focus-card,.timer-card{
+ background:linear-gradient(145deg,rgba(18,28,49,.96),rgba(13,21,39,.96));
+ border-color:var(--line);color:var(--ink);box-shadow:0 8px 28px rgba(0,0,0,.12)
+}
+.panel{backdrop-filter:blur(8px)}
+.panel h2,.section-heading h2,.stat-card strong,.quick-card b,.record b,.exercise-item b{color:#edf3ff}
+.stat-card span:last-child,.record small,.exercise-item small{color:var(--muted)}
+.stat-icon{filter:saturate(.8)}
+.badge-soft{background:#1a2d50;color:#a9c9ff}
+.primary-btn,.full-btn{background:linear-gradient(120deg,#397edc,#7354d4);color:white;box-shadow:0 6px 18px #315fbd44}
+.primary-btn:hover,.full-btn:hover{filter:brightness(1.1)}
+.text-btn{color:#9bc1ff}
+.quick-card{border:1px solid var(--line)}
+.quick-card>span{filter:drop-shadow(0 0 8px #719cff66)}
+input,select,textarea{
+ background:#0b1427!important;color:#edf3ff!important;border-color:#2a3a5a!important
+}
+input::placeholder,textarea::placeholder{color:#7183a2}
+input:focus,select:focus,textarea:focus{outline:2px solid #6599ed!important;border-color:transparent!important}
+.bottom-nav{background:rgba(9,15,30,.94);border-top:1px solid var(--line);backdrop-filter:blur(18px)}
+.nav-item{color:#8394b2}.nav-item.active{color:#a9c9ff}
+.nav-item.active span{background:#1b3156;color:#b8d4ff}
+.plan-check{background:#111d34}
+.plan-check.done{background:#142b35;border-color:#397b8a}
+.plan-check input,.meal-done input{accent-color:#79aaff}
+.workout-intro{background:linear-gradient(120deg,#172b4d,#211d42);border:1px solid #39517a}
+.workout-intro span{color:#9bc1ff}
+.workout-steps li{color:#c1cde1}
+.exercise-number{background:#1b3156;color:#a9c9ff}
+.bar-equipment{background:#14223c;border-color:#314b76}
+.bar-equipment strong{color:#a9c9ff}
+.bar-equipment small{color:#a1b1cc}
+.safety-note{background:#2a2418;border-color:#65512b}
+.safety-note p{color:#e1d1a8}
+.water-panel{background:linear-gradient(120deg,#142c4c,#1b2142)}
+.water-panel h2{color:#dceaff}
+.round-btn{background:#397edc;color:#fff}
+.round-btn.pale{background:#263653;color:#c5d8ff}
+.week-plan>div{background:#111d34;border:1px solid var(--line)}
+.week-plan b{color:#a9c9ff}
+.summary-line{border-color:var(--line)}
+.bar{background:linear-gradient(180deg,#9bc5ff,#6653d5)}
+.timer-display{color:#d9e7ff;text-shadow:0 0 20px #6c9eff66}
+.toast{background:#203b66;color:#fff;border:1px solid #557ab4}
+.empty-state{color:#91a1bd}
+a{color:#9bc1ff}
+@media(prefers-reduced-motion:no-preference){
+ .hero-card{animation:portalGlow 8s ease-in-out infinite alternate}
+ @keyframes portalGlow{from{box-shadow:0 14px 35px #1c3e8b33}to{box-shadow:0 18px 48px #5a3da044}}
+}
