@@ -135,3 +135,9 @@ a{color:#9bc1ff}
  .hero-card{animation:portalGlow 8s ease-in-out infinite alternate}
  @keyframes portalGlow{from{box-shadow:0 14px 35px #1c3e8b33}to{box-shadow:0 18px 48px #5a3da044}}
 }
+
+/* Instrucciones ampliadas y enlaces de demostración */
+.exercise-copy{display:flex;flex-direction:column;gap:7px;min-width:0}
+.exercise-copy small{line-height:1.55;white-space:normal}
+.exercise-link{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;margin-top:3px;padding:7px 11px;border:1px solid rgba(95,155,255,.35);border-radius:10px;color:#9dc8ff;background:rgba(52,105,190,.13);font-size:.78rem;font-weight:700;text-decoration:none}
+.exercise-link:focus-visible{outline:2px solid #9dc8ff;outline-offset:3px}

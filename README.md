@@ -27,12 +27,3 @@ VIDA 4.0 es un organizador de hábitos y registros, no una herramienta médica n
 
 ## Plan diario automático
 La aplicación muestra un menú económico de desayuno, almuerzo y cena, además de una programación semanal de movimiento moderado. Puedes marcar cada parte como completada; las marcas se guardan localmente por día. El menú es orientativo y flexible, no una dieta médica ni restrictiva.
-
-
-## Actualización visual VIDA 4.0
-- Interfaz oscura de fantasía tecnológica, con iluminación azul y violeta, paneles translúcidos y detalles luminosos.
-- Estética original inspirada en interfaces de videojuegos de fantasía; no utiliza imágenes ni recursos oficiales de ninguna franquicia.
-- Se mantiene el diseño adaptable a pantallas móviles.
-
-## Uso seguro del equipo
-El módulo de barra permite registrar sesiones, pero no prescribe cargas ni rutinas con discos. La técnica y el uso de cargas deben revisarse presencialmente con una persona capacitada. El plan automático usa movimientos básicos sin equipo y permite contar el fútbol como actividad.

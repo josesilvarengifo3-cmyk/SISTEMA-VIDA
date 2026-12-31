@@ -21,13 +21,13 @@ function renderHome(){
  $$('#homeHabits input').forEach(x=>x.addEventListener('change',()=>toggleHabit(x.dataset.habit,x.checked)));
 }
 const homeExercises=[
- {name:'Marcha en el sitio',dose:'1–2 minutos',detail:'Calienta de forma suave y aumenta el ritmo poco a poco.'},
- {name:'Sentarse y levantarse de una silla',dose:'8–10 repeticiones',detail:'Pies apoyados, movimiento controlado y silla estable.'},
- {name:'Flexiones contra la pared',dose:'6–10 repeticiones',detail:'Mantén el cuerpo alineado; aléjate menos de la pared si cuesta.'},
- {name:'Puente de glúteos',dose:'8–12 repeticiones',detail:'Acostado boca arriba, eleva la pelvis sin arquear la espalda.'},
- {name:'Bird-dog',dose:'5–8 por lado',detail:'En cuatro apoyos, extiende brazo y pierna contrarios lentamente.'},
- {name:'Elevación de talones',dose:'10–12 repeticiones',detail:'Sujétate de una pared o silla estable si necesitas equilibrio.'},
- {name:'Vuelta a la calma',dose:'2–3 minutos',detail:'Camina despacio y respira con calma.'}
+ {name:'Marcha en el sitio',dose:'1–2 minutos',detail:'Ponte de pie con los pies separados al ancho de las caderas. Eleva un pie y luego el otro como si caminaras sin avanzar. Balancea los brazos con naturalidad, apoya suavemente cada pie y mantén el tronco erguido. Empieza lento y acelera solo si te sientes cómodo.',link:'https://www.youtube.com/results?search_query=marcha+en+el+sitio+ejercicio+tecnica'},
+ {name:'Sentarse y levantarse de una silla',dose:'8–10 repeticiones',detail:'Usa una silla firme apoyada contra la pared. Siéntate cerca del borde, coloca los pies al ancho de las caderas y ligeramente detrás de las rodillas. Inclina un poco el tronco desde las caderas y levántate empujando el suelo con los pies. Vuelve a sentarte despacio, sin dejarte caer. Usa las manos como apoyo si lo necesitas.',link:'https://www.youtube.com/results?search_query=sentarse+y+levantarse+de+una+silla+ejercicio+tecnica'},
+ {name:'Flexiones contra la pared',dose:'6–10 repeticiones',detail:'Colócate frente a una pared y apoya las palmas a la altura del pecho, un poco más abiertas que los hombros. Da uno o dos pasos hacia atrás. Mantén el cuerpo alineado, flexiona los codos acercando el pecho a la pared y luego empuja para volver. No arquees la espalda ni bloquees bruscamente los codos.',link:'https://www.youtube.com/results?search_query=flexiones+contra+la+pared+tecnica+correcta'},
+ {name:'Puente de glúteos',dose:'8–12 repeticiones',detail:'Acuéstate boca arriba sobre una superficie cómoda, dobla las rodillas y apoya los pies separados al ancho de las caderas. Deja los brazos a los lados. Aprieta suavemente los glúteos y eleva la pelvis hasta formar una línea cómoda entre hombros, caderas y rodillas. Haz una pausa breve y baja lentamente. No arquees la zona lumbar.',link:'https://www.youtube.com/results?search_query=puente+de+gluteos+tecnica+correcta'},
+ {name:'Bird-dog (brazo y pierna contrarios)',dose:'5–8 por lado',detail:'Colócate en cuatro apoyos, con manos debajo de hombros y rodillas debajo de caderas. Mantén la espalda estable y mira hacia el suelo. Extiende lentamente un brazo hacia delante y la pierna contraria hacia atrás, sin girar la pelvis ni elevar demasiado la pierna. Regresa al centro y alterna. Si cuesta, mueve solo un brazo o una pierna.',link:'https://www.youtube.com/results?search_query=bird+dog+ejercicio+tecnica+correcta'},
+ {name:'Elevación de talones',dose:'10–12 repeticiones',detail:'Ponte de pie detrás de una silla firme y sujétala suavemente para mantener el equilibrio. Con los pies paralelos, eleva los talones despacio hasta quedar sobre la parte delantera de los pies. Mantén un instante y baja con control. Evita balancearte o rebotar.',link:'https://www.youtube.com/results?search_query=elevacion+de+talones+pantorrilla+tecnica'},
+ {name:'Vuelta a la calma',dose:'2–3 minutos',detail:'Camina lentamente por la habitación hasta que la respiración vuelva a la normalidad. Afloja hombros y brazos y respira de forma tranquila. No te detengas de golpe si terminaste con el pulso acelerado.',link:'https://www.youtube.com/results?search_query=vuelta+a+la+calma+despues+del+ejercicio'}
 ];
 
 // Plan semanal predeterminado: comidas accesibles y movimiento moderado.
@@ -72,7 +72,7 @@ function renderDailyPlan(){
 }
 
 function renderExercisePlan(){
- $('#exercisePlan').innerHTML=homeExercises.map((x,i)=>`<div class="exercise-item"><span class="exercise-number">${i+1}</span><div><b>${esc(x.name)} · ${esc(x.dose)}</b><small>${esc(x.detail)}</small></div></div>`).join('');
+ $('#exercisePlan').innerHTML=homeExercises.map((x,i)=>`<div class="exercise-item"><span class="exercise-number">${i+1}</span><div class="exercise-copy"><b>${esc(x.name)} · ${esc(x.dose)}</b><small>${esc(x.detail)}</small><a class="exercise-link" href="${x.link}" target="_blank" rel="noopener noreferrer">▶ Ver demostración del ejercicio</a></div></div>`).join('');
 }
 $('#completeHomeRoutine').addEventListener('click',()=>{
  const already=state.workouts.some(x=>x.date===today()&&x.type==='Entrenamiento en casa'&&x.name==='Rutina básica automática');
