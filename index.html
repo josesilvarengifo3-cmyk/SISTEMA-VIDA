@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#16834a">
+  <meta name="description" content="VIDA 4.0: entrenamiento, alimentación, enfoque y progreso personal.">
+  <title>VIDA 4.0</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="VIDA 4.0 inicio"><span class="brand-mark">V</span><span>VIDA <b>4.0</b></span></a>
+    <button class="icon-btn" id="backupBtn" title="Copias de seguridad" aria-label="Copias de seguridad">⇧</button>
+  </header>
+
+  <main class="app-shell">
+    <section class="view active" id="view-inicio">
+      <div class="welcome">
+        <p class="eyebrow" id="todayLabel">TU ESPACIO PERSONAL</p>
+        <h1>Vamos paso a paso.</h1>
+        <p class="muted">Cuida tu cuerpo, alimenta tu mente y construye constancia.</p>
+      </div>
+      <div class="hero-card">
+        <div><span class="hero-kicker">TU RESUMEN DE HOY</span><h2 id="dailyHeadline">Un día para avanzar</h2><p id="dailySummary">Registra tus actividades para ver tu progreso.</p></div>
+        <div class="hero-icon">✦</div>
+      </div>
+      <div class="section-heading"><h2>Tu día</h2><span class="muted small" id="dateShort"></span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">🏃</span><strong id="workoutCount">0</strong><span>sesiones registradas</span></article>
+        <article class="stat-card"><span class="stat-icon">💧</span><strong id="waterCount">0</strong><span>vasos de agua</span></article>
+        <article class="stat-card"><span class="stat-icon">🎯</span><strong id="focusCount">0 min</strong><span>de enfoque</span></article>
+        <article class="stat-card"><span class="stat-icon">✓</span><strong id="habitCount">0</strong><span>hábitos completados</span></article>
+      </div>
+      <div class="section-heading"><h2>Accesos rápidos</h2></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-go="entrenamiento"><span>🏋️</span><b>Registrar entrenamiento</b><small>Casa o fútbol</small></button>
+        <button class="quick-card" data-go="alimentacion"><span>🥗</span><b>Registrar comida</b><small>Alimentación diaria</small></button>
+        <button class="quick-card" data-go="enfoque"><span>🧠</span><b>Iniciar enfoque</b><small>Tiempo para tus metas</small></button>
+        <button class="quick-card" data-go="progreso"><span>📈</span><b>Ver mi progreso</b><small>Historial y estadísticas</small></button>
+      </div>
+      <div class="panel">
+        <div class="section-heading"><h2>Hábitos de hoy</h2><button class="text-btn" data-go="enfoque">Administrar</button></div>
+        <div id="homeHabits" class="habit-list"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-entrenamiento">
+      <div class="page-heading"><p class="eyebrow">MOVIMIENTO Y DEPORTE</p><h1>Entrenamiento</h1><p class="muted">Registra tus sesiones en casa y tus actividades de fútbol.</p></div>
+      <div class="panel">
+        <h2>Nueva sesión</h2>
+        <form id="workoutForm" class="form-grid">
+          <label>Actividad<select id="workoutType"><option>Entrenamiento en casa</option><option>Fútbol</option><option>Caminata</option><option>Movilidad / estiramientos</option><option>Otra actividad</option></select></label>
+          <label>Nombre o descripción<input id="workoutName" placeholder="Ej. rutina general, partido..." maxlength="80"></label>
+          <div class="two-col"><label>Duración (min)<input id="workoutDuration" type="number" min="1" max="600" placeholder="30" required></label><label>Esfuerzo percibido<select id="workoutEffort"><option>Suave</option><option selected>Moderado</option><option>Intenso</option></select></label></div>
+          <label>Notas (opcional)<textarea id="workoutNotes" rows="2" placeholder="¿Cómo te sentiste?"></textarea></label>
+          <button class="primary-btn" type="submit">Guardar sesión</button>
+        </form>
+      </div>
+      <div class="panel">
+        <div class="section-heading"><h2>Historial de sesiones</h2><span class="muted small" id="workoutTotal">0 registros</span></div>
+        <div id="workoutHistory" class="record-list empty-state">Todavía no hay sesiones. Registra la primera cuando quieras.</div>
+      </div>
+      <div class="panel">
+        <div class="section-heading"><h2>Rutina automática para casa</h2><span class="badge-soft">Sin máquinas</span></div>
+        <p class="muted small">Rutina inicial de movimientos básicos. Hazla con control, sin competir por peso ni llegar al agotamiento. Si eres principiante, empieza con una ronda y prioriza la técnica.</p>
+        <div id="exercisePlan" class="exercise-list"></div>
+        <button class="primary-btn full-btn" id="completeHomeRoutine">Registrar rutina de casa</button>
+        <p class="note">La barra de peso muerto no se incluye en levantamientos cargados automáticos. Para usarla, pide a un entrenador o adulto capacitado que revise la técnica y la carga; evita probar máximos o levantar con dolor.</p>
+      </div>
+      <div class="panel bar-panel" id="entrenamiento-barra">
+        <div class="section-heading"><h2>Entrenamiento con barra</h2><span class="badge-soft">Equipo disponible</span></div>
+        <p class="muted small">Equipo registrado: barra para discos + 2 discos de 20 kg (40 kg en discos). El peso de la barra aún no está confirmado.</p>
+        <div class="bar-equipment">
+          <div><span class="bar-equipment-icon">🏋️</span><b>Tu equipo</b><small>2 discos · 20 kg cada uno</small></div>
+          <div><strong>40 kg</strong><small>Solo discos; no incluye la barra</small></div>
+        </div>
+        <div class="safety-note">
+          <b>Uso responsable</b>
+          <p>No se propondrán rutinas ni cargas automáticas con esos discos. Antes de usar la barra con peso, pide a un entrenador cualificado o adulto capacitado que revise el equipo y te enseñe la técnica en persona. No hagas pruebas de máximo peso ni levantes si sientes dolor.</p>
+        </div>
+        <h3>Registrar una sesión supervisada</h3>
+        <form id="barWorkoutForm" class="form-grid">
+          <label>Actividad realizada<input id="barWorkoutName" placeholder="Ej. práctica técnica supervisada" maxlength="80" required></label>
+          <label>Duración (minutos)<input id="barWorkoutDuration" type="number" min="1" max="180" placeholder="15" required></label>
+          <label>Supervisión<select id="barWorkoutSupervision"><option>Entrenador cualificado</option><option>Adulto capacitado</option><option>No utilicé la barra con peso</option></select></label>
+          <label>Notas (opcional)<textarea id="barWorkoutNotes" rows="2" placeholder="Cómo te sentiste o qué observaste..."></textarea></label>
+          <button class="primary-btn" type="submit">Guardar sesión con barra</button>
+        </form>
+        <p class="note">El registro sirve para llevar un historial; no es una indicación para levantar una carga determinada.</p>
+      </div>
+      <div class="panel">
+        <h2>Ejemplo de estructura semanal</h2>
+        <p class="muted small">Ajusta el descanso y la intensidad según tu energía, experiencia y recuperación.</p>
+        <div class="week-plan">
+          <div><b>Lunes</b><span>Rutina general en casa</span></div><div><b>Martes</b><span>Fútbol o actividad recreativa</span></div>
+          <div><b>Miércoles</b><span>Movilidad y recuperación</span></div><div><b>Jueves</b><span>Rutina general en casa</span></div>
+          <div><b>Viernes</b><span>Fútbol o actividad recreativa</span></div><div><b>Sábado</b><span>Actividad a elección</span></div>
+          <div><b>Domingo</b><span>Descanso y revisión semanal</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-alimentacion">
+      <div class="page-heading"><p class="eyebrow">NUTRICIÓN COTIDIANA</p><h1>Alimentación</h1><p class="muted">Observa tus comidas, horarios y hábitos de hidratación sin juicios.</p></div>
+      <div class="panel water-panel">
+        <div><span class="eyebrow">HIDRATACIÓN DE HOY</span><h2><span id="waterBig">0</span> vasos</h2><p class="muted small">Registra cada vaso de agua que tomes.</p></div>
+        <div class="water-actions"><button class="round-btn" id="addWater">＋</button><button class="round-btn pale" id="removeWater">−</button></div>
+      </div>
+      <div class="panel">
+        <h2>Registrar comida</h2>
+        <form id="mealForm" class="form-grid">
+          <label>Momento<select id="mealType"><option>Desayuno</option><option>Media mañana</option><option>Almuerzo</option><option>Merienda</option><option>Cena</option><option>Otro</option></select></label>
+          <label>¿Qué comiste?<input id="mealName" placeholder="Ej. arroz, lentejas y ensalada" maxlength="140" required></label>
+          <label>Porción o cantidad (opcional)<input id="mealPortion" placeholder="Ej. un plato mediano" maxlength="80"></label>
+          <label>Notas (opcional)<textarea id="mealNotes" rows="2" placeholder="Horario, preparación o cómo te sentiste..."></textarea></label>
+          <button class="primary-btn" type="submit">Guardar comida</button>
+        </form>
+      </div>
+      <div class="panel">
+        <div class="section-heading"><h2>Comidas registradas</h2><span class="muted small" id="mealTotal">0 registros</span></div>
+        <div id="mealHistory" class="record-list empty-state">Aún no registras comidas hoy.</div>
+      </div>
+      <div class="panel">
+        <h2>Ideas económicas para tus comidas</h2>
+        <p class="muted small">Combina alimentos accesibles según lo que haya en casa y lo que esté de temporada. Las cantidades pueden variar según tu hambre, actividad y necesidades.</p>
+        <div class="meal-ideas">
+          <article><b>🍳 Desayuno</b><span>Huevo + pan o avena + fruta de temporada.</span></article>
+          <article><b>🍚 Almuerzo</b><span>Arroz + lentejas o frejoles + verduras + huevo.</span></article>
+          <article><b>🥔 Cena</b><span>Papa o camote + huevo o menestras + verduras.</span></article>
+          <article><b>🍌 Entre comidas</b><span>Plátano, fruta de estación, cancha o yogur natural si está disponible.</span></article>
+        </div>
+        <p class="note">No hace falta eliminar el arroz ni saltarse comidas. Busca variedad durante la semana: menestras, huevos, verduras, frutas, tubérculos y otras fuentes de proteína disponibles.</p>
+      </div>
+      <p class="note">Esta sección es un diario orientativo, no una dieta médica ni un plan para restringir alimentos.</p>
+    </section>
+
+    <section class="view" id="view-enfoque">
+      <div class="page-heading"><p class="eyebrow">MENTE Y CONSTANCIA</p><h1>Enfoque</h1><p class="muted">Reserva un espacio para estudiar, leer o avanzar en tus proyectos.</p></div>
+      <div class="panel timer-panel">
+        <span class="eyebrow">TEMPORIZADOR DE CONCENTRACIÓN</span>
+        <div class="timer" id="timerDisplay">25:00</div>
+        <div class="timer-presets"><button class="chip selected" data-min="25">25 min</button><button class="chip" data-min="45">45 min</button><button class="chip" data-min="60">60 min</button></div>
+        <label class="timer-task">¿En qué te enfocarás?<input id="focusTask" placeholder="Ej. estudiar, leer, proyecto..."></label>
+        <div class="timer-controls"><button class="primary-btn" id="timerStart">Iniciar</button><button class="secondary-btn" id="timerReset">Reiniciar</button></div>
+        <p class="muted tiny" id="timerStatus">El temporizador registra el tiempo completado.</p>
+      </div>
+      <div class="panel">
+        <div class="section-heading"><h2>Mis hábitos</h2><span class="muted small">Se reinician cada día</span></div>
+        <form id="habitForm" class="inline-form"><input id="habitName" placeholder="Añadir un hábito..." maxlength="55" required><button class="primary-btn" type="submit">Añadir</button></form>
+        <div id="habitList" class="habit-list"></div>
+      </div>
+      <div class="panel">
+        <div class="section-heading"><h2>Sesiones de enfoque</h2><span class="muted small" id="focusTotal">0 minutos</span></div>
+        <div id="focusHistory" class="record-list empty-state">Todavía no hay sesiones completadas.</div>
+      </div>
+    </section>
+
+    <section class="view" id="view-progreso">
+      <div class="page-heading"><p class="eyebrow">TU EVOLUCIÓN</p><h1>Mi progreso</h1><p class="muted">Consulta tus registros y reconoce tu constancia.</p></div>
+      <div class="stats-grid progress-stats">
+        <article class="stat-card"><span class="stat-icon">🏋️</span><strong id="pWorkouts">0</strong><span>entrenamientos totales</span></article>
+        <article class="stat-card"><span class="stat-icon">🥗</span><strong id="pMeals">0</strong><span>comidas registradas</span></article>
+        <article class="stat-card"><span class="stat-icon">⏱️</span><strong id="pFocus">0 h</strong><span>tiempo de enfoque</span></article>
+        <article class="stat-card"><span class="stat-icon">📅</span><strong id="pDays">0</strong><span>días con actividad</span></article>
+      </div>
+      <div class="panel">
+        <div class="section-heading"><h2>Actividad de los últimos 7 días</h2></div>
+        <div id="weeklyChart" class="bar-chart"></div>
+        <p class="muted tiny">Barras según la cantidad de registros de entrenamiento por día.</p>
+      </div>
+      <div class="panel">
+        <h2>Resumen por actividad</h2><div id="typeSummary" class="summary-list"></div>
+      </div>
+      <div class="panel">
+        <h2>Datos personales (opcional)</h2>
+        <p class="muted small">Puedes registrar información general para llevar un historial. No es una evaluación médica.</p>
+        <form id="profileForm" class="form-grid">
+          <label>Nombre o alias<input id="profileName" maxlength="50" placeholder="Mi perfil"></label>
+          <label>Notas de bienestar<textarea id="profileNotes" rows="2" placeholder="Observaciones personales..."></textarea></label>
+          <button class="primary-btn" type="submit">Guardar perfil</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-item active" data-view="inicio"><span>⌂</span><small>Inicio</small></button>
+    <button class="nav-item" data-view="entrenamiento"><span>⌁</span><small>Entrenar</small></button>
+    <button class="nav-item" data-view="alimentacion"><span>◉</span><small>Comer</small></button>
+    <button class="nav-item" data-view="enfoque"><span>◎</span><small>Enfoque</small></button>
+    <button class="nav-item" data-view="progreso"><span>▥</span><small>Progreso</small></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="importFile" accept="application/json" hidden>
+  <script src="app.js"></script>
+</body>
+</html>
